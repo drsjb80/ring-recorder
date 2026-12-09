@@ -1,0 +1,29 @@
+{
+  "name": "ring-recorder",
+  "version": "1.0.0",
+  "description": "Records Ring doorbell clips to local disk when a ding or motion notification arrives",
+  "main": "src/main.js",
+  "scripts": {
+    "test": "jest --coverage --collectCoverageFrom=src/**/*.js",
+    "start": "node src/main.js",
+    "lint": "eslint ."
+  },
+  "license": "MIT",
+  "type": "commonjs",
+  "dependencies": {
+    "ring-client-api": "^14.3.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
+    "jest": "^30.5.2"
+  },
+  "overrides": {
+    "tar": "^8.1.6"
+  },
+  "private": true,
+  "engines": {
+    "node": "^20 || ^22 || ^24"
+  }
+}
