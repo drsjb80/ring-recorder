@@ -1,0 +1,43 @@
+[Unit]
+Description=Record Ring doorbell clips on dings and motion
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=ring-recorder
+Group=ring-recorder
+WorkingDirectory=/opt/ring-recorder
+ExecStart=/usr/bin/node /opt/ring-recorder/src/main.js
+EnvironmentFile=-/etc/ring-recorder.env
+Restart=on-failure
+RestartSec=30
+
+# Creates /var/lib/ring-recorder owned by the service user.
+StateDirectory=ring-recorder
+StateDirectoryMode=0750
+UMask=0027
+
+# Hardening: the service can write only to its state directory.
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=multi-user.target
