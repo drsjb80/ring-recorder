@@ -57,6 +57,26 @@ describe('readToken / writeToken', () => {
     expect(await fs.readdir(tempDir)).toEqual([]);
   });
 
+  test.each([
+    ['the ring-auth-cli line', `"refreshToken": "${GOOD_TOKEN}"\n`],
+    ['the line with a trailing comma', `  "refreshToken":"${GOOD_TOKEN}",\n`],
+    ['a quoted token', `"${GOOD_TOKEN}"\n`],
+  ])('reads %s', async (_name, contents) => {
+    const tokenFile = path.join(tempDir, 'refresh-token');
+    await fs.writeFile(tokenFile, contents);
+    expect(await readToken(tokenFile)).toBe(GOOD_TOKEN);
+  });
+
+  test.each([
+    ['a different label', `"accessToken": "${GOOD_TOKEN}"\n`],
+    ['a junk value inside the quotes', '"refreshToken": "bad token"\n'],
+    ['empty quotes', '"refreshToken": ""\n'],
+  ])('rejects %s', async (_name, contents) => {
+    const tokenFile = path.join(tempDir, 'refresh-token');
+    await fs.writeFile(tokenFile, contents);
+    await expect(readToken(tokenFile)).rejects.toThrow(/malformed/);
+  });
+
   test('refuses to read an empty token file', async () => {
     const tokenFile = path.join(tempDir, 'refresh-token');
     await fs.writeFile(tokenFile, '\n');
