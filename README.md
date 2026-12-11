@@ -44,12 +44,15 @@ cd /opt/ring-recorder
 # own ffmpeg binary; we use the distro's ffmpeg instead.
 sudo npm ci --omit=dev --ignore-scripts
 
-# 4. Get a refresh token (asks for your Ring email, password and 2FA code)
+# 4. Get a refresh token (asks for your Ring email, password and 2FA code).
+#    It prints a line like  "refreshToken": "eyJydCI6..."
 npx ring-auth-cli
 
-# 5. Save it, readable only by the service (paste it, then press Enter)
+# 5. Save it, readable only by the service. Paste the whole line from step 4
+#    (or just the part inside the second pair of quotes), then press Enter.
+#    The sed keeps only the token itself.
 read -rs RING_TOKEN
-printf '%s\n' "$RING_TOKEN" | sudo install -o ring-recorder -g ring-recorder -m 600 /dev/stdin /var/lib/ring-recorder/refresh-token
+printf '%s\n' "$RING_TOKEN" | sed -E 's/^.*"([^"]+)"[[:space:]]*,?[[:space:]]*$/\1/' | sudo install -o ring-recorder -g ring-recorder -m 600 /dev/stdin /var/lib/ring-recorder/refresh-token
 unset RING_TOKEN
 
 # 6. Optional settings
@@ -86,7 +89,8 @@ the unit.
 
 - **No motion events:** turn on motion alerts for that device in the Ring app.
 - **`Refresh token is missing or malformed` or an auth error:** run step 4
-  and step 5 again.
+  and step 5 again. The file must hold only the token itself, with no
+  `"refreshToken":` label or quotes around it.
 - **Battery doorbells:** every event starts a live stream, which drains the
   battery noticeably. Consider `RECORD_MOTION=false`.
 
