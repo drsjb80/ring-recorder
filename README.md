@@ -89,8 +89,8 @@ the unit.
 
 - **No motion events:** turn on motion alerts for that device in the Ring app.
 - **`Refresh token is missing or malformed` or an auth error:** run step 4
-  and step 5 again. The file must hold only the token itself, with no
-  `"refreshToken":` label or quotes around it.
+  and step 5 again. The file should hold the token itself; the
+  `"refreshToken": "..."` line that `ring-auth-cli` prints is also accepted.
 - **Battery doorbells:** every event starts a live stream, which drains the
   battery noticeably. Consider `RECORD_MOTION=false`.
 
