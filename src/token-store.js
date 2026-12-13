@@ -14,9 +14,20 @@ function validateToken(token) {
   return token;
 }
 
+// `npx ring-auth-cli` prints the token as `"refreshToken": "eyJ..."`, and
+// that whole line is easy to paste into the token file. Accept it (with or
+// without a trailing comma) as well as a token wrapped only in quotes.
+const CLI_LINE_PATTERN = /^(?:"refreshToken"\s*:\s*)?"([^"]*)",?$/;
+
+function extractToken(contents) {
+  const trimmed = contents.trim();
+  const match = CLI_LINE_PATTERN.exec(trimmed);
+  return match ? match[1] : trimmed;
+}
+
 async function readToken(tokenFile) {
   const contents = await fs.readFile(tokenFile, 'utf8');
-  return validateToken(contents.trim());
+  return validateToken(extractToken(contents));
 }
 
 // Write to a temp file and rename it over the old one. A rename is atomic,

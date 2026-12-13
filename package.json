@@ -20,7 +20,8 @@
     "jest": "^30.5.2"
   },
   "overrides": {
-    "tar": "^8.1.6"
+    "tar": "^8.1.6",
+    "@eneris/push-receiver": "4.4.0"
   },
   "private": true,
   "engines": {
