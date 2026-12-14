@@ -11,6 +11,7 @@ const DEFAULTS = Object.freeze({
   RETENTION_DAYS: '14',
   RECORD_MOTION: 'true',
   FFMPEG_PATH: '/usr/bin/ffmpeg',
+  RING_DEBUG: 'false',
 });
 
 function readInteger(env, name, min, max) {
@@ -55,6 +56,7 @@ function loadConfig(env) {
     clipSeconds: readInteger(env, 'CLIP_SECONDS', 5, 300),
     retentionDays: readInteger(env, 'RETENTION_DAYS', 1, 3650),
     recordMotion: readBoolean(env, 'RECORD_MOTION'),
+    ringDebug: readBoolean(env, 'RING_DEBUG'),
   });
 }
 

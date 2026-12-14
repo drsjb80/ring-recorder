@@ -84,6 +84,7 @@ Set these in `/etc/ring-recorder.env`. All are optional.
 | `CLIP_SECONDS`   | `30`                                    | 5–300                      |
 | `RETENTION_DAYS` | `14`                                    | 1–3650                     |
 | `RECORD_MOTION`  | `true`                                  | `false` = doorbell presses only |
+| `RING_DEBUG`     | `false`                                 | `true` = verbose library logs |
 
 The systemd unit only lets the service write under `/var/lib/ring-recorder`.
 If you move `RECORDINGS_DIR` somewhere else, add `ReadWritePaths=<dir>` to

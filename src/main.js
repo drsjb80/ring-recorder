@@ -29,6 +29,11 @@ async function runCleanup(config) {
 }
 
 function watchCamera(camera, recorder, config) {
+  // One line per push, so a missed recording can be told apart from a push
+  // that never arrived.
+  camera.onNewNotification.subscribe((notification) => {
+    logger.info(`${camera.name}: push received (${notification.android_config?.category ?? 'unknown category'})`);
+  });
   camera.onDoorbellPressed.subscribe(() => recorder.record(camera, 'ding'));
   if (config.recordMotion) {
     camera.onMotionStarted.subscribe(() => recorder.record(camera, 'motion'));
@@ -40,11 +45,19 @@ async function main() {
   const config = loadConfig(process.env);
   await fs.mkdir(config.recordingsDir, { recursive: true, mode: 0o750 });
 
+  if (config.ringDebug && !process.env.DEBUG) {
+    // ring-client-api logs through the "debug" package, which prints only
+    // namespaces listed in DEBUG. It reads DEBUG once, when first loaded,
+    // so this must happen before the import below.
+    process.env.DEBUG = 'ring';
+  }
+
   // ring-client-api is an ES module, so it has to be loaded with import().
   const { RingApi } = await import('ring-client-api');
   const ringApi = new RingApi({
     refreshToken: await readToken(config.tokenFile),
     ffmpegPath: config.ffmpegPath,
+    debug: config.ringDebug,
   });
 
   // Ring hands out a new refresh token from time to time and the old one

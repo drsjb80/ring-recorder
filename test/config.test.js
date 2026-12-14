@@ -12,6 +12,7 @@ describe('loadConfig', () => {
       clipSeconds: 30,
       retentionDays: 14,
       recordMotion: true,
+      ringDebug: false,
     });
   });
 
@@ -21,11 +22,13 @@ describe('loadConfig', () => {
       CLIP_SECONDS: '60',
       RETENTION_DAYS: '7',
       RECORD_MOTION: 'FALSE',
+      RING_DEBUG: 'true',
     });
     expect(config.recordingsDir).toBe('/data/clips');
     expect(config.clipSeconds).toBe(60);
     expect(config.retentionDays).toBe(7);
     expect(config.recordMotion).toBe(false);
+    expect(config.ringDebug).toBe(true);
   });
 
   test('returns a frozen object', () => {
