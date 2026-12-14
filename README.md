@@ -8,7 +8,7 @@ It uses the unofficial [`ring-client-api`](https://github.com/dgreif/ring)
 library. Video still travels through Ring's servers, so it needs an internet
 connection, and Ring's end-to-end encryption must be **off**.
 
-There is a much more sophisticated soluation at
+There is a much more sophisticated solution at
 ["https://github.com/m4rcelnoel/ring-off"](https://github.com/m4rcelnoel/ring-off)
 that I found after Claude and I got this working.
 
