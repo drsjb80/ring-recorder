@@ -98,6 +98,44 @@ the unit.
 - **Battery doorbells:** every event starts a live stream, which drains the
   battery noticeably. Consider `RECORD_MOTION=false`.
 
+## Uninstall
+
+This removes everything the install steps created. Recordings are deleted in
+step 3, so copy out any you want to keep first, e.g.
+`sudo cp -r /var/lib/ring-recorder/recordings ~/ring-clips`.
+
+```bash
+# 1. Stop the service and remove the unit
+sudo systemctl disable --now ring-recorder
+sudo rm /etc/systemd/system/ring-recorder.service
+sudo systemctl daemon-reload
+sudo systemctl reset-failed ring-recorder 2>/dev/null || true
+
+# 2. The code and the settings file
+sudo rm -rf /opt/ring-recorder
+sudo rm -f /etc/ring-recorder.env
+
+# 3. Recordings and the saved refresh token
+sudo rm -rf /var/lib/ring-recorder
+
+# 4. The service user (its group goes with it)
+sudo userdel ring-recorder
+
+# 5. Optional: packages you installed only for this
+sudo apt remove ffmpeg             # and Node.js, if nothing else uses it
+```
+
+If you set `RECORDINGS_DIR` or `TOKEN_FILE` to somewhere outside
+`/var/lib/ring-recorder`, delete those too.
+
+Then revoke the token in Ring, since deleting the file does not invalidate
+it: in the Ring app, open **Control Center → Authorized Client Devices** and
+remove the entry this service created (named `ring-client-api` unless you
+changed it). Leave your phone and any other tools you still use.
+
+Old log lines stay in the systemd journal until it rotates them. To view
+what is left: `journalctl -u ring-recorder`.
+
 ## Development
 
 ```bash
